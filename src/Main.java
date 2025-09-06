@@ -1,21 +1,32 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+// Main.java - модифицируем главный класс
 public class Main {
     public static void main(String[] args) {
         // Создаем объекты разных классов
         Animal dog = new Dog("Бобик");
         Animal cat = new Cat("Мурзик");
+        Animal bird = new Bird("Кеша"); // Новый объект
 
         // Демонстрация полиморфизма
         dog.makeSound();
         cat.makeSound();
+        bird.makeSound(); // Новый вызов
 
         // Демонстрация инкапсуляции
         System.out.println("Создано животных: " + Animal.getCount());
 
         // Работа с интерфейсом
         Playable playingDog = new Dog("Шарик");
+        Playable playingBird = new Bird("Гоша"); // Новый объект
         playingDog.play();
+        playingBird.play(); // Новый вызов
+
+        // Демонстрация приведения типов и вызова специфичного метода
+        if (bird instanceof Bird) {
+            Bird realBird = (Bird) bird;
+            realBird.fly(); // Вызов метода, специфичного для Bird
+        }
     }
 }
 
@@ -59,7 +70,7 @@ class Dog extends Animal implements Playable {
     }
 }
 
-// Cat.java - другой наследник Animal
+
 class Cat extends Animal {
     public Cat(String name) {
         super(name);
@@ -76,3 +87,5 @@ class Cat extends Animal {
 interface Playable {
     void play();
 }
+
+//бесполезный комментарий просто чтоб хоть что-то поменялось
